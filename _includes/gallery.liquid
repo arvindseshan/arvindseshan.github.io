@@ -193,5 +193,35 @@ Staggered masonry photo gallery
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => layout(false), 120);
     });
+
+    // Subtle scroll-reveal for gallery tiles below the fold
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reducedMotion && "IntersectionObserver" in window) {
+      const vh = window.innerHeight || 800;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries
+            .filter((entry) => entry.isIntersecting)
+            .forEach((entry, idx) => {
+              const el = entry.target;
+              el.style.transitionDelay = `${Math.min(idx * 55, 260)}ms`;
+              el.classList.add("is-revealed");
+              observer.unobserve(el);
+              window.setTimeout(() => {
+                el.style.transitionDelay = "";
+              }, 600);
+            });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
+      );
+
+      items.forEach((item) => {
+        const rect = item.getBoundingClientRect();
+        if (rect.top > vh * 0.92) {
+          item.classList.add("reveal-item");
+          observer.observe(item);
+        }
+      });
+    }
   })();
 </script>

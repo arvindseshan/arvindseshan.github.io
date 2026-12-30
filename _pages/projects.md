@@ -21,10 +21,15 @@ pagination:
   {% if site.display_tags and site.display_tags.size > 0 or site.display_categories and site.display_categories.size > 0 %}
   <div class="tag-category-list">
     <ul class="p-0 m-0">
+      <li>
+        <a class="filter-pill is-active" href="{{ '/projects/' | relative_url }}" data-filter-type="all" data-filter-value="" aria-pressed="true">all</a>
+      </li>
+      <p>&bull;</p>
       {% for tag in site.display_tags %}
         <li>
-          <i class="fa-solid fa-hashtag fa-sm"></i>
-          <a href="{{ tag | slugify | prepend: '/projects/tag/' | relative_url }}">{{ tag }}</a>
+          <a class="filter-pill" href="{{ tag | slugify | prepend: '/projects/tag/' | relative_url }}" data-filter-type="tag" data-filter-value="{{ tag | slugify }}" aria-pressed="false">
+            <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}
+          </a>
         </li>
         {% unless forloop.last %}
           <p>&bull;</p>
@@ -35,8 +40,9 @@ pagination:
       {% endif %}
       {% for category in site.display_categories %}
         <li>
-          <i class="fa-solid fa-tag fa-sm"></i>
-          <a href="{{ category | slugify | prepend: '/projects/category/' | relative_url }}">{{ category }}</a>
+          <a class="filter-pill" href="{{ category | slugify | prepend: '/projects/category/' | relative_url }}" data-filter-type="category" data-filter-value="{{ category | slugify }}" aria-pressed="false">
+            <i class="fa-solid fa-tag fa-sm"></i> {{ category }}
+          </a>
         </li>
         {% unless forloop.last %}
           <p>&bull;</p>
@@ -110,7 +116,10 @@ pagination:
         {% endif %}
       {% endcapture %}
 
-      <li class="project-item">
+      {% capture tag_slugs %}{% for tag in post.tags %}{{ tag | slugify }},{% endfor %}{% endcapture %}
+      {% capture cat_slugs %}{% for category in post.categories %}{{ category | slugify }},{% endfor %}{% endcapture %}
+
+      <li class="project-item" data-tags="{{ tag_slugs | strip }}" data-categories="{{ cat_slugs | strip }}">
         <!-- The invisible overlay makes the whole block clickable -->
         <a class="card-link-overlay" href="{{ card_href | strip }}" aria-label="{{ post.title }}"></a>
 
@@ -126,7 +135,7 @@ pagination:
         <p class="post-tags">
           {% if tags != "" %}
             {% for tag in post.tags %}
-              <a class="inner-link" href="{{ tag | slugify | prepend: '/projects/tag/' | prepend: site.baseurl }}">
+              <a class="inner-link" href="{{ tag | slugify | prepend: '/projects/tag/' | prepend: site.baseurl }}" data-filter-type="tag" data-filter-value="{{ tag | slugify }}">
                 <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}
               </a>
               {% unless forloop.last %}&nbsp;{% endunless %}
@@ -136,7 +145,7 @@ pagination:
           {% if categories != "" %}
             &nbsp; &middot; &nbsp;
             {% for category in post.categories %}
-              <a class="inner-link" href="{{ category | slugify | prepend: '/projects/category/' | prepend: site.baseurl }}">
+              <a class="inner-link" href="{{ category | slugify | prepend: '/projects/category/' | prepend: site.baseurl }}" data-filter-type="category" data-filter-value="{{ category | slugify }}">
                 <i class="fa-solid fa-tag fa-sm"></i> {{ category }}
               </a>
               {% unless forloop.last %}&nbsp;{% endunless %}
@@ -147,8 +156,17 @@ pagination:
         {% if post.thumbnail %}
           </div>
           <div class="col-sm-3 project-thumb">
-            <img class="card-img" src="{{ post.thumbnail | relative_url }}"
-                 alt="thumbnail for {{ post.title }}">
+            {% if post.thumbnail_hover %}
+              <div class="thumb-swap">
+                <img class="card-img thumb-base" src="{{ post.thumbnail | relative_url }}"
+                     alt="thumbnail for {{ post.title }}">
+                <img class="card-img thumb-alt" src="{{ post.thumbnail_hover | relative_url }}"
+                     alt="" aria-hidden="true">
+              </div>
+            {% else %}
+              <img class="card-img" src="{{ post.thumbnail | relative_url }}"
+                   alt="thumbnail for {{ post.title }}">
+            {% endif %}
           </div>
         </div>
         {% endif %}
@@ -156,8 +174,135 @@ pagination:
     {% endfor %}
   </ul>
 
+  <p class="projects-empty" id="projects-empty" hidden>No projects match this filter.</p>
+
   {% if page.pagination.enabled %}
     {% include pagination.liquid %}
   {% endif %}
 
 </div>
+
+<script>
+  (function () {
+    const items = Array.from(document.querySelectorAll(".projects-list .project-item"));
+    const pills = Array.from(document.querySelectorAll(".tag-category-list .filter-pill"));
+    const emptyMsg = document.getElementById("projects-empty");
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    let activeType = "all";
+    let activeValue = "";
+
+    function matches(item, type, value) {
+      if (type === "all" || !value) return true;
+      const raw = type === "tag" ? item.dataset.tags : item.dataset.categories;
+      return (raw || "").split(/[\s,]+/).filter(Boolean).includes(value);
+    }
+
+    function applyFilter(type, value, updateUrl) {
+      if (type === activeType && value === activeValue && type !== "all") {
+        type = "all";
+        value = "";
+      }
+      activeType = type;
+      activeValue = value;
+
+      pills.forEach((pill) => {
+        const isMatch = pill.dataset.filterType === type && (pill.dataset.filterValue || "") === value;
+        pill.classList.toggle("is-active", isMatch);
+        pill.setAttribute("aria-pressed", String(isMatch));
+      });
+
+      let visibleCount = 0;
+      items.forEach((item) => {
+        const show = matches(item, type, value);
+        if (show) {
+          visibleCount += 1;
+          item.hidden = false;
+          item.classList.remove("is-filtered-out");
+          item.classList.add("is-revealed");
+        } else {
+          item.classList.add("is-filtered-out");
+          if (reducedMotion) {
+            item.hidden = true;
+          } else {
+            window.setTimeout(() => {
+              if (item.classList.contains("is-filtered-out")) item.hidden = true;
+            }, 180);
+          }
+        }
+      });
+
+      if (emptyMsg) emptyMsg.hidden = visibleCount > 0;
+
+      if (updateUrl && window.history && window.history.replaceState) {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("tag");
+        url.searchParams.delete("category");
+        if (type === "tag" && value) url.searchParams.set("tag", value);
+        if (type === "category" && value) url.searchParams.set("category", value);
+        window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+      }
+    }
+
+    document.querySelectorAll("[data-filter-type]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        const type = link.dataset.filterType || "all";
+        const value = link.dataset.filterValue || "";
+        applyFilter(type, value, true);
+      });
+    });
+
+    // Restore filter from URL query params on load
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tag")) {
+      applyFilter("tag", params.get("tag"), false);
+    } else if (params.get("category")) {
+      applyFilter("category", params.get("category"), false);
+    }
+
+    // Subtle scroll-reveal for cards below the fold
+    if (!reducedMotion && "IntersectionObserver" in window) {
+      const vh = window.innerHeight || 800;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries
+            .filter((entry) => entry.isIntersecting)
+            .forEach((entry, idx) => {
+              const el = entry.target;
+              el.style.transitionDelay = `${Math.min(idx * 45, 220)}ms`;
+              el.classList.add("is-revealed");
+              observer.unobserve(el);
+              window.setTimeout(() => {
+                el.style.transitionDelay = "";
+              }, 550);
+            });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      );
+
+      items.forEach((item) => {
+        if (item.hidden) return;
+        const rect = item.getBoundingClientRect();
+        if (rect.top > vh * 0.92) {
+          item.classList.add("reveal-item");
+          observer.observe(item);
+        }
+      });
+    }
+
+    // Cursor-reactive radial glow on project and featured cards
+    if (finePointer && !reducedMotion) {
+      document.querySelectorAll(".projects-list .project-item, .featured-posts .card").forEach((card) => {
+        card.classList.add("cursor-glow");
+        card.addEventListener("pointermove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+  })();
+</script>

@@ -5,7 +5,8 @@ date: 2026-12-30 13:00:00
 description: An undergraduate research project on recovering sharp photographs and the underlying camera motion from a single blurry image. By pairing a pretrained diffusion prior with learned iterative blur estimation and a lightweight reconstruction stage, the approach handles both uniform and rotational camera shake with a strong quality–runtime tradeoff.
 tags: Python visual-computing machine-learning
 categories:
-thumbnail: assets/img/blind-deblurring-cover.png
+thumbnail: assets/img/blind-deblurring-blurry.png
+thumbnail_hover: assets/img/blind-deblurring-sharp.png
 featured: true
 images:
   venobox: true

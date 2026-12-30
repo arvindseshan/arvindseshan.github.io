@@ -7,6 +7,7 @@ subtitle: Student at MIT
 profile:
   align: right
   image: prof_pic.png
+  image_back: prof_pic_halftone.png
   image_circular: true # crops the image to make it circular
   more_info: >
     <p><i class="fa fa-user"></i> Arvind Seshan<br></p>
