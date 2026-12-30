@@ -1,35 +1,197 @@
 {%- comment -%}
-Pretty CSS-grid photo gallery (no JS)
-- Reads images from assets/img/gallery/**/*
-- Skips .webp if you want (remove the "unless" to include them)
-- Caption is derived from filename: "grand-canyon.jpg" -> "grand canyon"
+Staggered masonry photo gallery
+- Reads images from assets/img/gallery/
+- Shows full uncropped portrait and landscape photos
+- Balances columns using each photo's aspect ratio (falls back to CSS columns without JS)
 {%- endcomment -%}
 
-<div class="pretty-gallery">
+<div class="pretty-gallery" id="pretty-gallery">
   {%- for image in site.static_files -%}
-    {%- if image.path contains 'assets/img/gallery' -%}
+    {%- if image.path contains 'assets/img/gallery/' -%}
       {%- unless image.path contains '.webp' -%}
         {%- assign base = image.name | split:'.' | first -%}
         {%- assign caption = base | replace:'-',' ' | replace:'_',' ' -%}
 
-        <a class="pg-item venobox"
-           data-gall="travel"
-           data-title="{{ caption | escape }}"
-           href="{{ image.path | relative_url }}">
+        <div class="pg-item">
           <img
             class="pg-img"
             src="{{ image.path | relative_url }}"
             alt="{{ caption | escape }}"
-            loading="lazy"
             decoding="async"
-            sizes="(min-width: 1200px) 22vw, (min-width: 768px) 30vw, 90vw"
           />
           {%- comment -%}
           <span class="pg-caption">{{ caption }}</span>
           {%- endcomment -%}
-        </a>
+        </div>
 
       {%- endunless -%}
     {%- endif -%}
   {%- endfor -%}
 </div>
+
+<script>
+  (function () {
+    const gallery = document.getElementById("pretty-gallery");
+    if (!gallery) return;
+
+    const items = Array.from(gallery.querySelectorAll(".pg-item"));
+    if (items.length <= 1) return;
+
+    function getColCount() {
+      if (window.innerWidth >= 992) return 3;
+      if (window.innerWidth >= 576) return 2;
+      return 1;
+    }
+
+    function ratioFor(item) {
+      const img = item.querySelector("img");
+      if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+        return img.naturalHeight / img.naturalWidth; // height per unit width
+      }
+      return 0.75;
+    }
+
+    function orderInterleaved(list) {
+      const portraits = list.filter((it) => ratioFor(it) > 1.05);
+      const others = list.filter((it) => ratioFor(it) <= 1.05);
+      const mixed = [];
+      let p = 0;
+      let o = 0;
+      while (o < others.length || p < portraits.length) {
+        if (o < others.length) mixed.push(others[o++]);
+        if (p < portraits.length) mixed.push(portraits[p++]);
+        if (o < others.length) mixed.push(others[o++]);
+      }
+      return mixed;
+    }
+
+    let lastCols = 0;
+    function layout(force) {
+      const cols = getColCount();
+      if (!force && cols === lastCols) return;
+      lastCols = cols;
+
+      if (cols === 1) {
+        gallery.classList.remove("is-masonry");
+        gallery.innerHTML = "";
+        items.forEach((it) => gallery.appendChild(it));
+        return;
+      }
+
+      const colEls = Array.from({ length: cols }, () => {
+        const div = document.createElement("div");
+        div.className = "pg-col";
+        return div;
+      });
+      const colItems = Array.from({ length: cols }, () => []);
+      const heights = Array(cols).fill(0);
+      const GAP = 0.05;
+
+      function colHeight(arr) {
+        return arr.reduce((sum, it) => sum + ratioFor(it) + GAP, 0);
+      }
+
+      // Initial shortest-column placement (interleaved for visual variety)
+      orderInterleaved(items).forEach((it) => {
+        let shortest = 0;
+        for (let i = 1; i < cols; i++) {
+          if (heights[i] < heights[shortest]) shortest = i;
+        }
+        colItems[shortest].push(it);
+        heights[shortest] += ratioFor(it) + GAP;
+      });
+
+      // Light rebalancing pass: reduce height spread via moves or swaps
+      for (let pass = 0; pass < 10; pass++) {
+        let improved = false;
+        const maxH = () => Math.max(...heights);
+        const minH = () => Math.min(...heights);
+        const spread = maxH() - minH();
+
+        let tall = heights.indexOf(maxH());
+        let short = heights.indexOf(minH());
+        if (tall === short) break;
+
+        // Try moving one item from tallest to shortest column
+        for (let i = 0; i < colItems[tall].length; i++) {
+          const it = colItems[tall][i];
+          const w = ratioFor(it) + GAP;
+          const next = heights.slice();
+          next[tall] -= w;
+          next[short] += w;
+          if (Math.max(...next) - Math.min(...next) < spread - 0.01) {
+            colItems[tall].splice(i, 1);
+            colItems[short].push(it);
+            heights[tall] = next[tall];
+            heights[short] = next[short];
+            improved = true;
+            break;
+          }
+        }
+        if (improved) continue;
+
+        // Try swapping an item between tallest and shortest column
+        for (let i = 0; i < colItems[tall].length && !improved; i++) {
+          for (let j = 0; j < colItems[short].length; j++) {
+            const a = colItems[tall][i];
+            const b = colItems[short][j];
+            const wa = ratioFor(a) + GAP;
+            const wb = ratioFor(b) + GAP;
+            const next = heights.slice();
+            next[tall] = next[tall] - wa + wb;
+            next[short] = next[short] - wb + wa;
+            if (Math.max(...next) - Math.min(...next) < spread - 0.01) {
+              colItems[tall][i] = b;
+              colItems[short][j] = a;
+              heights[tall] = colHeight(colItems[tall]);
+              heights[short] = colHeight(colItems[short]);
+              improved = true;
+              break;
+            }
+          }
+        }
+        if (!improved) break;
+      }
+
+      // If 3 columns and one has noticeably more height (e.g. stacked portraits), place it in the center
+      if (cols === 3) {
+        const tallestIdx = heights.indexOf(Math.max(...heights));
+        if (tallestIdx !== 1) {
+          const tmp = colItems[1];
+          colItems[1] = colItems[tallestIdx];
+          colItems[tallestIdx] = tmp;
+        }
+      }
+
+      colItems.forEach((arr, idx) => arr.forEach((it) => colEls[idx].appendChild(it)));
+
+      gallery.classList.add("is-masonry");
+      gallery.innerHTML = "";
+      colEls.forEach((c) => gallery.appendChild(c));
+    }
+
+    const imgs = items.map((it) => it.querySelector("img")).filter(Boolean);
+    let pending = imgs.filter((img) => !img.complete).length;
+    if (pending === 0) {
+      layout(true);
+    } else {
+      layout(true);
+      imgs.forEach((img) => {
+        if (!img.complete) {
+          const done = () => {
+            pending -= 1;
+            if (pending === 0) layout(true);
+          };
+          img.addEventListener("load", done, { once: true });
+          img.addEventListener("error", done, { once: true });
+        }
+      });
+    }
+
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => layout(false), 120);
+    });
+  })();
+</script>

@@ -192,8 +192,40 @@ ul.task-list input[type="checkbox"] {
 
 // Profile
 
+.about-intro {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+
+  .about-content {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 576px) {
+    flex-direction: row;
+    align-items: flex-start;
+
+    &.about-intro-left {
+      flex-direction: row-reverse;
+    }
+
+    .profile {
+      flex: 0 0 30%;
+      width: 30%;
+    }
+  }
+}
+
 .profile {
   width: 100%;
+
+  .rounded-circle {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center 20%;
+  }
 
   .more-info {
     margin-bottom: 5px;
@@ -655,16 +687,34 @@ footer.sticky-bottom {
       transform: scale(.99);
     }
 
-    /* thumbnail image */
+    /* thumbnail image (never taller than the text column) */
+    .project-thumb {
+      position: relative;
+    }
     .card-img {
-      width: 100%;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 220px;
       transition: transform .4s ease;
       display: block;
       border-radius: 6px;
-      object-fit: cover;
-      margin-top: 1rem;
+      object-fit: contain;
+      margin: 1rem auto 0;
       position: relative;
       z-index: 1;
+    }
+    @media (min-width: 576px) {
+      .card-img {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin: auto;
+        max-width: calc(100% - 1.5rem);
+        max-height: 100%;
+      }
     }
     @media (hover: hover) and (pointer: fine) {
       &:hover .card-img { transform: scale(1.05); }
@@ -701,21 +751,54 @@ footer.sticky-bottom {
    ============================ */
 
 .pretty-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  columns: 1;
+  column-gap: 14px;
+}
+
+@media (min-width: 576px) {
+  .pretty-gallery {
+    columns: 2;
+  }
+}
+
+@media (min-width: 992px) {
+  .pretty-gallery {
+    columns: 3;
+  }
+}
+
+.pretty-gallery.is-masonry {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  columns: auto;
+}
+
+.pg-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
   gap: 14px;
 }
 
 .pg-item {
   position: relative;
   display: block;
+  width: 100%;
+  margin-bottom: 14px;
+  break-inside: avoid;
   border-radius: 14px;
   overflow: hidden;
   text-decoration: none;
   color: inherit;
   background: var(--global-card-bg, var(--global-bg-color));
-  box-shadow: 0 1px 6px rgba(0,0,0,.06);
+  box-shadow: 0 2px 10px rgba(0,0,0,.08);
   transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.pretty-gallery.is-masonry .pg-item {
+  margin-bottom: 0;
 }
 
 @media (hover:hover) and (pointer:fine) {
@@ -727,10 +810,8 @@ footer.sticky-bottom {
 
 .pg-img {
   width: 100%;
-  height: 100%;
+  height: auto;
   display: block;
-  aspect-ratio: 4 / 3;         /* neat, consistent tiles */
-  object-fit: cover;           /* smart crop */
   transition: transform .5s ease, filter .35s ease, opacity .35s ease;
 }
 

@@ -2,12 +2,12 @@
 layout: about
 title: about
 permalink: /
-subtitle: Undergrad at MIT
+subtitle: Student at MIT
 
 profile:
   align: right
-  image: prof_pic.jpg
-  image_circular: false # crops the image to make it circular
+  image: prof_pic.png
+  image_circular: true # crops the image to make it circular
   more_info: >
     <p><i class="fa fa-user"></i> Arvind Seshan<br></p>
     <p><i class="fa fa-map-marker"></i> Cambridge, MA<br></p>
@@ -24,9 +24,9 @@ Put your address / P.O. box / other info right below your picture. You can also 
 
 Link to your social media connections, too. This theme is set up to use [Font Awesome icons](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/), like the ones below. Add your Facebook, Twitter, LinkedIn, Google Scholar, or just disable all of them. -->
 
-I am a senior at the **Massachusetts Institute of Technology** pursuing a **Bachelor of Science** degree in **Computer Science and Engineering (Course 6-3)** as well as a **Masters in Engineering**.
+I am a senior at the **Massachusetts Institute of Technology** pursuing a **Bachelor of Science** degree in **Computer Science and Engineering (Course 6-3)** as well as a **Master of Engineering** in **Electrical Engineering and Computer Science**.
 
-I am passionate about developing new cutting-edge tools and techniques for computer scientists. I am also excited to use computational approaches to solve complex problems in other domains. I am especially interested in the intersection of **computer vision**, **computational photography**, **graphics**, **machine learning**, and **robotics**. 
+My work explores how visual systems can acquire, communicate, and interpret reliable information about the world from imperfect or incomplete observations, whether degraded by blur or noise, captured partially, or constrained by limited energy and bandwidth. Through this work, I have become particularly excited about how generative priors, physical principles, and 3D scene representations can help solve problems across **computer vision**, **computational photography**, **graphics**, **machine learning**, and **robotics**.
 
 I have spent over 14 years doing robotics, including competing in FIRST Robotics. I have also volunteered as judge, referee, and tournament director. I continue to mentor middle school robotics teams and run three major educational websites designed to teach others computational thinking and mechanical design skills through LEGO robotics.
 

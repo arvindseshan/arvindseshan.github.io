@@ -146,9 +146,9 @@ pagination:
 
         {% if post.thumbnail %}
           </div>
-          <div class="col-sm-3">
+          <div class="col-sm-3 project-thumb">
             <img class="card-img" src="{{ post.thumbnail | relative_url }}"
-                 style="object-fit: cover; height: 90%" alt="thumbnail for {{ post.title }}">
+                 alt="thumbnail for {{ post.title }}">
           </div>
         </div>
         {% endif %}

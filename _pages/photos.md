@@ -4,8 +4,6 @@ title: travel photos
 permalink: /photos/
 nav: true
 nav_order: 3
-images:
-  venobox: true
 ---
 
 {% include gallery.liquid %}
