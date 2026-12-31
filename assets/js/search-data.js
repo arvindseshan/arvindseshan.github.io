@@ -23,7 +23,40 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/photos/";
           },
-        },{id: "post-energy-aware-camera-scheduling-for-opportunistic-3d-mapping",
+        },{id: "post-camera-shake-deblurring-with-diffusion-models",
+      
+        title: "Camera-Shake Deblurring with Diffusion Models",
+      
+      description: "An undergraduate research project on recovering sharp photographs and the underlying camera motion from a single blurry image. By pairing a pretrained diffusion prior with learned iterative blur estimation and a lightweight reconstruction stage, the approach handles both uniform and rotational camera shake with a strong quality–runtime tradeoff.",
+      section: "Projects",
+      handler: () => {
+        
+          window.location.href = "/projects/blind-deblurring/";
+        
+      },
+    },{id: "post-robust-skinning-for-articulated-gaussian-characters",
+      
+        title: "Robust Skinning for Articulated Gaussian Characters",
+      
+      description: "The goal of this project is to enable high-quality renders of rigged 3D Gaussian characters. The core challenge is to skin anisotropic Gaussians in a way that keeps their sharpness on training poses and stays clean on new, larger bends. I extended RigGS to skin anisotropic Gaussians robustly at joints by applying the blended LBS matrix to each Gaussian’s covariance and flooring its two shorter axes to their trained widths. Gaussians stay anisotropic away from joints and become rounder at joints.",
+      section: "Projects",
+      handler: () => {
+        
+          window.location.href = "/projects/gaussian-skinning/";
+        
+      },
+    },{id: "post-speedemosaicnet-enabling-efficient-deep-demosaicing",
+      
+        title: "SpeeDemosaicNet: Enabling Efficient Deep Demosaicing",
+      
+      description: "Demosaicing is a process required for all modern cameras to reconstruct all three color channels (R, G, B) at full resolution. While classical algorithms for solving this problem run quickly, they suffer from poor quality on difficult edge cases. Neural methods for solving this problem can handle these edge cases, but run slowly for large images. We take DemosaicNet, an existing Convolutional Neural Network for performing demosaicing, and compress it using distillation, pruning, and quantization to get a range of models that run quickly on the Neural Engine of an Apple M-Series computer while preserving much of the original performance on difficult edge cases.",
+      section: "Projects",
+      handler: () => {
+        
+          window.location.href = "/projects/speedemosaicnet/";
+        
+      },
+    },{id: "post-energy-aware-camera-scheduling-for-opportunistic-3d-mapping",
       
         title: "Energy-Aware Camera Scheduling for Opportunistic 3D Mapping",
       

@@ -1,5 +1,200 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> travel photos | Arvind Seshan </title> <meta name="author" content="Arvind Seshan"> <meta name="description" content="A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design. "> <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website"> <link rel="stylesheet" href="/assets/css/bootstrap.min.css?a4b3f509e79c54a512b890d73235ef04"> <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="/assets/css/academicons.min.css?f0b7046b84e425c55f3463ac249818f5"> <link defer rel="stylesheet" href="/assets/css/scholar-icons.css?62b2ac103a88034e6882a5be5f3e2772"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/favicon.ico?2b978e4a8990396e7582116c8c5bb12b"> <link rel="stylesheet" href="/assets/css/main.css?d41d8cd98f00b204e9800998ecf8427e"> <link rel="canonical" href="https://arvind.seshan.org/photos/"> <script src="/assets/js/theme.js?9a0c749ec5240d9cda97bc72359a72c0"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> travel photos | Arvind Seshan </title> <meta name="author" content="Arvind Seshan"> <meta name="description" content="A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design. "> <meta name="keywords" content="jekyll, jekyll-theme, academic-website, portfolio-website"> <link rel="stylesheet" href="/assets/css/bootstrap.min.css?a4b3f509e79c54a512b890d73235ef04"> <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="/assets/css/academicons.min.css?f0b7046b84e425c55f3463ac249818f5"> <link defer rel="stylesheet" href="/assets/css/scholar-icons.css?62b2ac103a88034e6882a5be5f3e2772"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg?7832b759c15dcc23154fb061dad9bbd3"> <link rel="stylesheet" href="/assets/css/main.css?d41d8cd98f00b204e9800998ecf8427e"> <link rel="canonical" href="https://arvind.seshan.org/photos/"> <script src="/assets/js/theme.js?9a0c749ec5240d9cda97bc72359a72c0"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
     initTheme();
-  </script> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/venobox@2.1.8/dist/venobox.min.css" integrity="sha256-ohJEB0/WsBOdBD+gQO/MGfyJSbTUI8OOLbQGdkxD6Cg=" crossorigin="anonymous"> </head> <body class="fixed-top-nav "> <canvas id="bg-mesh" aria-hidden="true"></canvas> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Arvind</span> Seshan </a> <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse text-right" id="navbarNav"> <ul class="navbar-nav ml-auto flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item active"> <a class="nav-link" href="/photos/">travel photos <span class="sr-only">(current)</span> </a> </li> <li class="nav-item"> <button id="search-toggle" title="Search" onclick="openSearchModal()"> <i class="ti ti-search" id="search-button"></i> </button> </li> <li class="toggle-container"> <button id="light-toggle" title="Change theme"> <i class="ti ti-sun-moon" id="light-toggle-system"></i> <i class="ti ti-moon-filled" id="light-toggle-dark"></i> <i class="ti ti-sun-filled" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">travel photos</h1> <p class="post-description"></p> </header> <article> <div class="pretty-gallery"> <a class="pg-item venobox" data-gall="travel" data-title="DSC02635" href="/assets/img/gallery/DSC02635.JPG"> <img class="pg-img" src="/assets/img/gallery/DSC02635.JPG" alt="DSC02635" loading="lazy" decoding="async" sizes="(min-width: 1200px) 22vw, (min-width: 768px) 30vw, 90vw"></a><a class="pg-item venobox" data-gall="travel" data-title="DSC05933" href="/assets/img/gallery/DSC05933.jpg"> <img class="pg-img" src="/assets/img/gallery/DSC05933.jpg" alt="DSC05933" loading="lazy" decoding="async" sizes="(min-width: 1200px) 22vw, (min-width: 768px) 30vw, 90vw"></a><a class="pg-item venobox" data-gall="travel" data-title="IMG 1217" href="/assets/img/gallery/IMG_1217.png"> <img class="pg-img" src="/assets/img/gallery/IMG_1217.png" alt="IMG 1217" loading="lazy" decoding="async" sizes="(min-width: 1200px) 22vw, (min-width: 768px) 30vw, 90vw"></a><a class="pg-item venobox" data-gall="travel" data-title="IMG 1409" href="/assets/img/gallery/IMG_1409.png"> <img class="pg-img" src="/assets/img/gallery/IMG_1409.png" alt="IMG 1409" loading="lazy" decoding="async" sizes="(min-width: 1200px) 22vw, (min-width: 768px) 30vw, 90vw"></a><a class="pg-item venobox" data-gall="travel" data-title="IMG 1700" href="/assets/img/gallery/IMG_1700.png"> <img class="pg-img" src="/assets/img/gallery/IMG_1700.png" alt="IMG 1700" loading="lazy" decoding="async" sizes="(min-width: 1200px) 22vw, (min-width: 768px) 30vw, 90vw"></a><a class="pg-item venobox" data-gall="travel" data-title="IMG 1751 2" href="/assets/img/gallery/IMG_1751%202.JPG"> <img class="pg-img" src="/assets/img/gallery/IMG_1751%202.JPG" alt="IMG 1751 2" loading="lazy" decoding="async" sizes="(min-width: 1200px) 22vw, (min-width: 768px) 30vw, 90vw"></a><a class="pg-item venobox" data-gall="travel" data-title="IMG 2055" href="/assets/img/gallery/IMG_2055.jpg"> <img class="pg-img" src="/assets/img/gallery/IMG_2055.jpg" alt="IMG 2055" loading="lazy" decoding="async" sizes="(min-width: 1200px) 22vw, (min-width: 768px) 30vw, 90vw"></a><a class="pg-item venobox" data-gall="travel" data-title="IMG 2076" href="/assets/img/gallery/IMG_2076.png"> <img class="pg-img" src="/assets/img/gallery/IMG_2076.png" alt="IMG 2076" loading="lazy" decoding="async" sizes="(min-width: 1200px) 22vw, (min-width: 768px) 30vw, 90vw"></a><a class="pg-item venobox" data-gall="travel" data-title="IMG 3010" href="/assets/img/gallery/IMG_3010.png"> <img class="pg-img" src="/assets/img/gallery/IMG_3010.png" alt="IMG 3010" loading="lazy" decoding="async" sizes="(min-width: 1200px) 22vw, (min-width: 768px) 30vw, 90vw"></a><a class="pg-item venobox" data-gall="travel" data-title="IMG 3054" href="/assets/img/gallery/IMG_3054.png"> <img class="pg-img" src="/assets/img/gallery/IMG_3054.png" alt="IMG 3054" loading="lazy" decoding="async" sizes="(min-width: 1200px) 22vw, (min-width: 768px) 30vw, 90vw"></a><a class="pg-item venobox" data-gall="travel" data-title="IMG 3888" href="/assets/img/gallery/IMG_3888.png"> <img class="pg-img" src="/assets/img/gallery/IMG_3888.png" alt="IMG 3888" loading="lazy" decoding="async" sizes="(min-width: 1200px) 22vw, (min-width: 768px) 30vw, 90vw"></a><a class="pg-item venobox" data-gall="travel" data-title="IMG 3927" href="/assets/img/gallery/IMG_3927.png"> <img class="pg-img" src="/assets/img/gallery/IMG_3927.png" alt="IMG 3927" loading="lazy" decoding="async" sizes="(min-width: 1200px) 22vw, (min-width: 768px) 30vw, 90vw"></a> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Arvind Seshan. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script> <script src="/assets/js/bootstrap.bundle.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?a0db7e5d5c70cc3252b3138b0c91dcaf" type="text/javascript"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script> <script src="/assets/js/no_defer.js?2781658a0a2b13ed609542042a859126"></script> <script defer src="/assets/js/common.js?e0514a05c5c95ac1a93a8dfd5249b92e"></script> <script defer src="/assets/js/copy_code.js?12775fdf7f95e901d7119054556e495f" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/js/mathjax-setup.js?70d799092f862ad98c7876aa47712e20"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script> <script defer src="https://cdn.jsdelivr.net/npm/venobox@2.1.8/dist/venobox.min.js" integrity="sha256-LsGXHsHMMmTcz3KqTaWvLv6ome+7pRiic2LPnzTfiSo=" crossorigin="anonymous"></script> <script defer src="/assets/js/venobox-setup.js?897c1d9c0b6fcf82b949511c1609d055" type="text/javascript"></script> <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script> <script>
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Arvind</span> Seshan </a> <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse text-right" id="navbarNav"> <ul class="navbar-nav ml-auto flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item active"> <a class="nav-link" href="/photos/">travel photos <span class="sr-only">(current)</span> </a> </li> <li class="nav-item"> <button id="search-toggle" title="Search" onclick="openSearchModal()"> <i class="ti ti-search" id="search-button"></i> </button> </li> <li class="toggle-container"> <button id="light-toggle" title="Change theme"> <i class="ti ti-sun-moon" id="light-toggle-system"></i> <i class="ti ti-moon-filled" id="light-toggle-dark"></i> <i class="ti ti-sun-filled" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">travel photos</h1> <p class="post-description"></p> </header> <article> <div class="pretty-gallery" id="pretty-gallery"> <div class="pg-item"> <img class="pg-img" src="/assets/img/gallery/IMG_0595.jpg" alt="IMG 0595" decoding="async"> </div> <div class="pg-item"> <img class="pg-img" src="/assets/img/gallery/IMG_1700.jpg" alt="IMG 1700" decoding="async"> </div> <div class="pg-item"> <img class="pg-img" src="/assets/img/gallery/IMG_2076.jpg" alt="IMG 2076" decoding="async"> </div> <div class="pg-item"> <img class="pg-img" src="/assets/img/gallery/IMG_3010.jpg" alt="IMG 3010" decoding="async"> </div> <div class="pg-item"> <img class="pg-img" src="/assets/img/gallery/IMG_3927.jpg" alt="IMG 3927" decoding="async"> </div> <div class="pg-item"> <img class="pg-img" src="/assets/img/gallery/IMG_3997.jpg" alt="IMG 3997" decoding="async"> </div> <div class="pg-item"> <img class="pg-img" src="/assets/img/gallery/IMG_4293.jpg" alt="IMG 4293" decoding="async"> </div> <div class="pg-item"> <img class="pg-img" src="/assets/img/gallery/IMG_5040.jpg" alt="IMG 5040" decoding="async"> </div> <div class="pg-item"> <img class="pg-img" src="/assets/img/gallery/IMG_5371.jpg" alt="IMG 5371" decoding="async"> </div> <div class="pg-item"> <img class="pg-img" src="/assets/img/gallery/IMG_6615.jpg" alt="IMG 6615" decoding="async"> </div> <div class="pg-item"> <img class="pg-img" src="/assets/img/gallery/IMG_8068.jpg" alt="IMG 8068" decoding="async"> </div> <div class="pg-item"> <img class="pg-img" src="/assets/img/gallery/IMG_8790.jpg" alt="IMG 8790" decoding="async"> </div> <div class="pg-item"> <img class="pg-img" src="/assets/img/gallery/IMG_9216.jpg" alt="IMG 9216" decoding="async"> </div> <div class="pg-item"> <img class="pg-img" src="/assets/img/gallery/e234e1af67cd7a661dd264da57972cdb.JPEG" alt="e234e1af67cd7a661dd264da57972cdb" decoding="async"> </div> </div> <script>
+  (function () {
+    const gallery = document.getElementById("pretty-gallery");
+    if (!gallery) return;
+
+    const items = Array.from(gallery.querySelectorAll(".pg-item"));
+    if (items.length <= 1) return;
+
+    function getColCount() {
+      if (window.innerWidth >= 992) return 3;
+      if (window.innerWidth >= 576) return 2;
+      return 1;
+    }
+
+    function ratioFor(item) {
+      const img = item.querySelector("img");
+      if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+        return img.naturalHeight / img.naturalWidth; // height per unit width
+      }
+      return 0.75;
+    }
+
+    function orderInterleaved(list) {
+      const portraits = list.filter((it) => ratioFor(it) > 1.05);
+      const others = list.filter((it) => ratioFor(it) <= 1.05);
+      const mixed = [];
+      let p = 0;
+      let o = 0;
+      while (o < others.length || p < portraits.length) {
+        if (o < others.length) mixed.push(others[o++]);
+        if (p < portraits.length) mixed.push(portraits[p++]);
+        if (o < others.length) mixed.push(others[o++]);
+      }
+      return mixed;
+    }
+
+    let lastCols = 0;
+    function layout(force) {
+      const cols = getColCount();
+      if (!force && cols === lastCols) return;
+      lastCols = cols;
+
+      if (cols === 1) {
+        gallery.classList.remove("is-masonry");
+        gallery.innerHTML = "";
+        items.forEach((it) => gallery.appendChild(it));
+        return;
+      }
+
+      const colEls = Array.from({ length: cols }, () => {
+        const div = document.createElement("div");
+        div.className = "pg-col";
+        return div;
+      });
+      const colItems = Array.from({ length: cols }, () => []);
+      const heights = Array(cols).fill(0);
+      const GAP = 0.05;
+
+      function colHeight(arr) {
+        return arr.reduce((sum, it) => sum + ratioFor(it) + GAP, 0);
+      }
+
+      // Initial shortest-column placement (interleaved for visual variety)
+      orderInterleaved(items).forEach((it) => {
+        let shortest = 0;
+        for (let i = 1; i < cols; i++) {
+          if (heights[i] < heights[shortest]) shortest = i;
+        }
+        colItems[shortest].push(it);
+        heights[shortest] += ratioFor(it) + GAP;
+      });
+
+      // Light rebalancing pass: reduce height spread via moves or swaps
+      for (let pass = 0; pass < 10; pass++) {
+        let improved = false;
+        const maxH = () => Math.max(...heights);
+        const minH = () => Math.min(...heights);
+        const spread = maxH() - minH();
+
+        let tall = heights.indexOf(maxH());
+        let short = heights.indexOf(minH());
+        if (tall === short) break;
+
+        // Try moving one item from tallest to shortest column
+        for (let i = 0; i < colItems[tall].length; i++) {
+          const it = colItems[tall][i];
+          const w = ratioFor(it) + GAP;
+          const next = heights.slice();
+          next[tall] -= w;
+          next[short] += w;
+          if (Math.max(...next) - Math.min(...next) < spread - 0.01) {
+            colItems[tall].splice(i, 1);
+            colItems[short].push(it);
+            heights[tall] = next[tall];
+            heights[short] = next[short];
+            improved = true;
+            break;
+          }
+        }
+        if (improved) continue;
+
+        // Try swapping an item between tallest and shortest column
+        for (let i = 0; i < colItems[tall].length && !improved; i++) {
+          for (let j = 0; j < colItems[short].length; j++) {
+            const a = colItems[tall][i];
+            const b = colItems[short][j];
+            const wa = ratioFor(a) + GAP;
+            const wb = ratioFor(b) + GAP;
+            const next = heights.slice();
+            next[tall] = next[tall] - wa + wb;
+            next[short] = next[short] - wb + wa;
+            if (Math.max(...next) - Math.min(...next) < spread - 0.01) {
+              colItems[tall][i] = b;
+              colItems[short][j] = a;
+              heights[tall] = colHeight(colItems[tall]);
+              heights[short] = colHeight(colItems[short]);
+              improved = true;
+              break;
+            }
+          }
+        }
+        if (!improved) break;
+      }
+
+      // If 3 columns and one has noticeably more height (e.g. stacked portraits), place it in the center
+      if (cols === 3) {
+        const tallestIdx = heights.indexOf(Math.max(...heights));
+        if (tallestIdx !== 1) {
+          const tmp = colItems[1];
+          colItems[1] = colItems[tallestIdx];
+          colItems[tallestIdx] = tmp;
+        }
+      }
+
+      colItems.forEach((arr, idx) => arr.forEach((it) => colEls[idx].appendChild(it)));
+
+      gallery.classList.add("is-masonry");
+      gallery.innerHTML = "";
+      colEls.forEach((c) => gallery.appendChild(c));
+    }
+
+    const imgs = items.map((it) => it.querySelector("img")).filter(Boolean);
+    let pending = imgs.filter((img) => !img.complete).length;
+    if (pending === 0) {
+      layout(true);
+    } else {
+      layout(true);
+      imgs.forEach((img) => {
+        if (!img.complete) {
+          const done = () => {
+            pending -= 1;
+            if (pending === 0) layout(true);
+          };
+          img.addEventListener("load", done, { once: true });
+          img.addEventListener("error", done, { once: true });
+        }
+      });
+    }
+
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => layout(false), 120);
+    });
+
+    // Subtle scroll-reveal for gallery tiles below the fold
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reducedMotion && "IntersectionObserver" in window) {
+      const vh = window.innerHeight || 800;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries
+            .filter((entry) => entry.isIntersecting)
+            .forEach((entry, idx) => {
+              const el = entry.target;
+              el.style.transitionDelay = `${Math.min(idx * 55, 260)}ms`;
+              el.classList.add("is-revealed");
+              observer.unobserve(el);
+              window.setTimeout(() => {
+                el.style.transitionDelay = "";
+              }, 600);
+            });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
+      );
+
+      items.forEach((item) => {
+        const rect = item.getBoundingClientRect();
+        if (rect.top > vh * 0.92) {
+          item.classList.add("reveal-item");
+          observer.observe(item);
+        }
+      });
+    }
+  })();
+</script> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Arvind Seshan. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script> <script src="/assets/js/bootstrap.bundle.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?a0db7e5d5c70cc3252b3138b0c91dcaf" type="text/javascript"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/js/zoom.js?85ddb88934d28b74e78031fd54cf8308"></script> <script src="/assets/js/no_defer.js?2781658a0a2b13ed609542042a859126"></script> <script defer src="/assets/js/common.js?e0514a05c5c95ac1a93a8dfd5249b92e"></script> <script defer src="/assets/js/copy_code.js?12775fdf7f95e901d7119054556e495f" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?d9f17b6adc2311cbabd747f4538bb15f"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/js/mathjax-setup.js?70d799092f862ad98c7876aa47712e20"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script> <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script> <script>
     addBackToTop();
-  </script> <script type="module" src="/assets/js/search/ninja-keys.min.js?a3446f084dcaecc5f75aa1757d087dcf"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/js/search-setup.js?6c304f7b1992d4b60f7a07956e52f04a"></script> <script src="/assets/js/search-data.js"></script> <script src="/assets/js/shortcut-key.js?6f508d74becd347268a7f822bca7309d"></script> <script src="/assets/js/custom.js" defer></script> </body> </html>
+  </script> <script type="module" src="/assets/js/search/ninja-keys.min.js?a3446f084dcaecc5f75aa1757d087dcf"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/js/search-setup.js?6c304f7b1992d4b60f7a07956e52f04a"></script> <script src="/assets/js/search-data.js"></script> <script src="/assets/js/shortcut-key.js?6f508d74becd347268a7f822bca7309d"></script> </body> </html>
